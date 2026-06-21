@@ -112,10 +112,11 @@ export default async function Home() {
       </header>
 
       <section className="relative z-10 flex min-h-[calc(100vh-118px)] items-center">
-        <div className="mx-auto grid w-full max-w-[430px] items-center px-4 py-8 sm:px-6 lg:px-8">
-          <aside className="relative rounded-sm border-2 border-[#4f493e] bg-[#2b261f] p-5 shadow-[10px_10px_0_#0d0c0b]">
-            <div className="absolute left-1/2 top-0 h-8 w-32 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-[#524a3c] bg-[#171513]" />
-            <div className="mb-6 border-b-2 border-dashed border-[#686052] pb-4">
+        <div className="grid w-full grid-cols-1 items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[30%_1fr] lg:pl-[47px] lg:pr-12">
+          <aside className="relative w-full max-w-[470px] justify-self-start rounded-sm border-2 border-[#5b5446] bg-[#2b261f] p-4 shadow-[12px_12px_0_#0d0c0b]">
+            <div className="absolute left-1/2 top-0 z-30 h-10 w-40 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-[#5b5446] bg-[#171513] shadow-[0_8px_0_#0d0c0b]" />
+            <div className="absolute left-3 right-3 top-3 h-3 rounded-sm bg-[#191612] shadow-[inset_0_2px_0_rgba(255,255,255,0.04)]" />
+            <div className="rounded-sm border-2 border-[#6a6252] bg-[#211d18] p-4 shadow-[inset_0_0_28px_rgba(0,0,0,0.45)]">
               <div className="relative h-60 overflow-hidden rounded-sm border-2 border-[#17130f] bg-[#181612] shadow-[inset_0_0_26px_rgba(0,0,0,0.65),6px_6px_0_#15120f]">
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(0deg,rgba(0,0,0,0.25)_1px,transparent_1px)] bg-[size:34px_34px] opacity-70" />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_58%,rgba(184,137,33,0.18),transparent_38%),radial-gradient(circle_at_22%_24%,rgba(127,29,29,0.18),transparent_34%)]" />
@@ -139,6 +140,19 @@ export default async function Home() {
                 />
                 <div className="absolute bottom-0 left-0 right-0 z-40 h-10 bg-[linear-gradient(180deg,transparent,rgba(15,13,11,0.95))]" />
               </div>
+              <div className="my-5 flex items-center gap-3">
+                <div className="h-px flex-1 border-t-2 border-dashed border-[#7a705d]" />
+                <div className="h-3 w-16 rounded-sm border border-[#6a6252] bg-[#171513] shadow-[inset_0_2px_0_rgba(255,255,255,0.05)]" />
+                <div className="h-px flex-1 border-t-2 border-dashed border-[#7a705d]" />
+              </div>
+              <div className="relative rounded-sm border-2 border-[#17130f] bg-[#171513] p-3 shadow-[inset_0_0_22px_rgba(0,0,0,0.7)]">
+                <div className="pointer-events-none absolute inset-3 border border-dashed border-[#5f5648]/60" />
+                <div className="relative grid grid-cols-2 gap-3">
+                  {menuItems.map((item) => (
+                    <MenuButton key={item.label} {...item} />
+                  ))}
+                </div>
+              </div>
               <p className="hidden">
                 <Clock3 size={16} />
                 Còn 00:60
@@ -147,14 +161,9 @@ export default async function Home() {
                 60 giây trước khi cửa đóng lại
               </h1>
             </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              {menuItems.map((item) => (
-                <MenuButton key={item.label} {...item} />
-              ))}
-            </div>
           </aside>
 
+          <div className="hidden min-h-[520px] lg:block" />
         </div>
       </section>
     </main>
