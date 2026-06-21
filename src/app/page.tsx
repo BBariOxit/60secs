@@ -6,7 +6,6 @@ import {
   DoorOpen,
   KeyRound,
   Mail,
-  Radio,
   Settings,
   Siren,
   Sparkles,
@@ -70,7 +69,7 @@ export default async function Home() {
       <header className="relative z-20 border-b border-[#504a42] bg-[#181715]/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3" aria-label="Trang chủ 60secs">
-            <span className="grid size-11 place-items-center rounded-sm border-2 border-[#0e0d0b] bg-[#ffd700] text-[#17130a] shadow-[4px_4px_0_#0e0d0b]">
+            <span className="grid size-11 place-items-center rounded-sm border-2 border-[#0e0d0b] bg-[#b88921] text-[#17130a] shadow-[4px_4px_0_#0e0d0b]">
               <Siren size={24} />
             </span>
             <span className="text-xl font-extrabold text-[#f4efe4]">
@@ -113,43 +112,57 @@ export default async function Home() {
       </header>
 
       <section className="relative z-10 flex min-h-[calc(100vh-118px)] items-center">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[380px_1fr] lg:px-8">
+        <div className="mx-auto grid w-full max-w-[430px] items-center px-4 py-8 sm:px-6 lg:px-8">
           <aside className="relative rounded-sm border-2 border-[#4f493e] bg-[#2b261f] p-5 shadow-[10px_10px_0_#0d0c0b]">
             <div className="absolute left-1/2 top-0 h-8 w-32 -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 border-[#524a3c] bg-[#171513]" />
             <div className="mb-6 border-b-2 border-dashed border-[#686052] pb-4">
-              <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase text-[#ffd700]">
+              <div className="relative h-60 overflow-hidden rounded-sm border-2 border-[#17130f] bg-[#181612] shadow-[inset_0_0_26px_rgba(0,0,0,0.65),6px_6px_0_#15120f]">
+                <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(0deg,rgba(0,0,0,0.25)_1px,transparent_1px)] bg-[size:34px_34px] opacity-70" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_58%,rgba(184,137,33,0.18),transparent_38%),radial-gradient(circle_at_22%_24%,rgba(127,29,29,0.18),transparent_34%)]" />
+                <div className="absolute left-4 top-4 z-20 flex items-center gap-2 font-mono text-xs font-black uppercase tracking-[0.22em] text-[#b88921]">
+                  <Clock3 size={15} />
+                  Còn
+                </div>
+                <div className="absolute left-4 top-10 z-20 font-mono text-5xl font-black leading-none tracking-[0.08em] text-red-500 drop-shadow-[0_0_12px_rgba(239,68,68,0.8)]">
+                  00:60
+                </div>
+                <div className="absolute left-5 top-28 z-20 rotate-[-4deg] border-2 border-[#b88921]/60 px-3 py-1 font-mono text-xs font-black uppercase tracking-[0.18em] text-[#b88921]/80">
+                  Lockdown
+                </div>
+                <div className="absolute bottom-3 left-4 z-20 h-2 w-24 -rotate-[2deg] rounded-sm bg-[#0f0d0b] shadow-[0_10px_12px_rgba(0,0,0,0.85)]" />
+                <Image
+                  src="/images/dad%20scare.png"
+                  alt="Dad panic"
+                  width={500}
+                  height={500}
+                  className="absolute -bottom-16 right-[-34px] z-30 h-64 w-64 object-contain drop-shadow-[0_22px_18px_rgba(0,0,0,0.9)]"
+                />
+                <div className="absolute bottom-0 left-0 right-0 z-40 h-10 bg-[linear-gradient(180deg,transparent,rgba(15,13,11,0.95))]" />
+              </div>
+              <p className="hidden">
                 <Clock3 size={16} />
                 Còn 00:60
               </p>
-              <h1 className="text-4xl font-extrabold leading-[1.12] text-[#f4efe4] sm:text-5xl">
+              <h1 className="hidden">
                 60 giây trước khi cửa đóng lại
               </h1>
             </div>
 
-            <div className="grid gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {menuItems.map((item) => (
                 <MenuButton key={item.label} {...item} />
               ))}
             </div>
           </aside>
 
-          <BunkerScene />
         </div>
       </section>
-
-      <footer className="relative z-10 border-t border-[#504a42] bg-[#11100f]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-xs text-[#9c927f] sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <p>60secs Survival - giao diện chính, menu game và scene hầm trú ẩn.</p>
-          <p>Next.js, TailwindCSS, Phaser, Zustand, Prisma.</p>
-        </div>
-      </footer>
     </main>
   );
 }
 
 function MenuButton({
   label,
-  detail,
   href,
   icon: Icon,
   tone,
@@ -166,73 +179,18 @@ function MenuButton({
     <Link
       href={href}
       className={[
-        "group flex min-h-16 items-center justify-between rounded-sm border-2 px-4 py-3 transition",
+        "group flex min-h-16 items-center justify-between gap-3 rounded-sm border-2 px-3 py-3 transition",
         "hover:-translate-y-0.5 hover:translate-x-1 hover:shadow-[5px_5px_0_#0e0d0b]",
         isPrimary
-          ? "border-[#0f0d08] bg-[#ffd700] text-[#17130a]"
-          : "border-[#5d5548] bg-[#1b1a18] text-[#e5e1d8] hover:border-[#ffd700]",
+          ? "border-[#0f0d08] bg-[#b88921] text-[#17130a]"
+          : "border-[#5d5548] bg-[#1b1a18] text-[#e5e1d8] hover:border-[#b88921]",
       ].join(" ")}
     >
-      <span>
-        <span className="block text-xl font-extrabold">{label}</span>
-        {detail ? (
-          <span className="mt-1 block text-sm text-[#a99f8d] group-hover:text-[#d5c8aa]">
-            {detail}
-          </span>
-        ) : null}
+      <span className="min-w-0 text-lg font-extrabold leading-tight">
+        {label}
       </span>
-      <Icon className="shrink-0 group-hover:rotate-6" size={25} />
+      <Icon className="shrink-0 group-hover:rotate-6" size={23} />
     </Link>
-  );
-}
-
-function BunkerScene() {
-  return (
-    <div className="relative min-h-[520px] overflow-hidden rounded-sm border-2 border-[#4f493e] bg-[#232721] shadow-[10px_10px_0_#0d0c0b]">
-      <div className="absolute inset-x-0 top-0 h-12 border-b-2 border-[#4f493e] bg-[#191b18]" />
-      <div className="absolute left-8 top-5 flex items-center gap-2 text-xs font-bold uppercase text-[#ffd700]">
-        <Radio size={16} />
-        Tín hiệu yếu
-      </div>
-      <div className="absolute right-8 top-4 rounded-sm border border-[#ffd700] px-3 py-1 text-sm font-bold text-[#ffd700]">
-        BUNKER-07
-      </div>
-
-      <Image
-        src="/images/vault%20door.png"
-        alt="Cửa hầm trú ẩn"
-        width={500}
-        height={500}
-        priority
-        className="absolute bottom-8 right-[2%] h-[380px] w-[380px] object-contain drop-shadow-[10px_10px_0_#111] sm:right-[5%] sm:h-[440px] sm:w-[440px]"
-      />
-      <Image
-        src="/images/can%20soup.png"
-        alt="Hộp súp"
-        width={500}
-        height={500}
-        className="absolute bottom-7 left-8 h-36 w-36 rotate-[-9deg] object-contain drop-shadow-[5px_5px_0_#111]"
-      />
-      <Image
-        src="/images/casset.png"
-        alt="Băng cassette"
-        width={500}
-        height={500}
-        className="absolute bottom-7 left-36 h-36 w-36 rotate-[8deg] object-contain drop-shadow-[5px_5px_0_#111]"
-      />
-      <Image
-        src="/images/mapX.png"
-        alt="Bản đồ"
-        width={500}
-        height={500}
-        className="absolute bottom-36 left-16 h-32 w-32 rotate-[-4deg] object-contain drop-shadow-[4px_4px_0_#111]"
-      />
-
-      <div className="absolute bottom-16 right-10 rounded-sm border-2 border-[#111] bg-[#ffd700] px-4 py-2 text-sm font-extrabold text-[#17130a] shadow-[5px_5px_0_#111]">
-        00:60
-      </div>
-      <div className="absolute bottom-0 left-0 right-0 h-8 bg-[#161412]" />
-    </div>
   );
 }
 
@@ -254,7 +212,7 @@ function NavPopover({
         {label}
       </summary>
       <div className="absolute right-0 z-30 mt-2 w-72 rounded-sm border-2 border-[#51493d] bg-[#201d19] p-4 shadow-[8px_8px_0_#0d0c0b]">
-        <h2 className="text-lg font-extrabold text-[#ffd700]">
+        <h2 className="text-lg font-extrabold text-[#b88921]">
           {title}
         </h2>
         <p className="mt-3 text-sm leading-6 text-[#c0b5a2]">{text}</p>
@@ -282,7 +240,7 @@ function AuthMenu({
             {isAdmin ? "Đang dùng quyền admin." : "Đang đăng nhập."}
           </p>
           <form action={signOutFromHome}>
-            <button className="h-10 w-full rounded-sm border-2 border-[#5d5548] font-bold text-[#e5e1d8] hover:border-[#ffd700]">
+            <button className="h-10 w-full rounded-sm border-2 border-[#5d5548] font-bold text-[#e5e1d8] hover:border-[#b88921]">
               Đăng xuất
             </button>
           </form>
@@ -304,15 +262,15 @@ function AuthMenu({
         <input
           name="username"
           placeholder="Tên đăng nhập"
-          className="h-10 rounded-sm border-2 border-[#51493d] bg-[#11100f] px-3 text-sm text-[#f4efe4] outline-none focus:border-[#ffd700]"
+          className="h-10 rounded-sm border-2 border-[#51493d] bg-[#11100f] px-3 text-sm text-[#f4efe4] outline-none focus:border-[#b88921]"
         />
         <input
           name="password"
           type="password"
           placeholder="Mật khẩu"
-          className="h-10 rounded-sm border-2 border-[#51493d] bg-[#11100f] px-3 text-sm text-[#f4efe4] outline-none focus:border-[#ffd700]"
+          className="h-10 rounded-sm border-2 border-[#51493d] bg-[#11100f] px-3 text-sm text-[#f4efe4] outline-none focus:border-[#b88921]"
         />
-        <button className="h-10 rounded-sm border-2 border-[#0f0d08] bg-[#ffd700] font-extrabold text-[#17130a]">
+        <button className="h-10 rounded-sm border-2 border-[#0f0d08] bg-[#b88921] font-extrabold text-[#17130a]">
           Đăng nhập
         </button>
         <p className="text-xs text-[#9c927f]">Demo admin: admin / admin</p>
