@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 
 // const prisma = new PrismaClient();
 
-export async function POST(req: Request) {
+export async function POST() {
   try {
     // const session = await auth();
     // if (!session?.user?.id) {
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
     // }
 
     // Parse incoming state if needed
-    // const body = await req.json();
+    // const body = await request.json();
 
     // 1. Fetch current GameState from DB
     // const gameState = await prisma.gameState.findFirst({ ... });
