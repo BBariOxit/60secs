@@ -2,7 +2,6 @@
 
 import { useGameStore } from "@/store/useGameStore";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
 
 // Dynamically import the Phaser component to avoid SSR issues
 const PhaserGame = dynamic(() => import("@/components/PhaserGame"), {
@@ -11,13 +10,6 @@ const PhaserGame = dynamic(() => import("@/components/PhaserGame"), {
 
 export default function PlayPage() {
   const { day, inventory, nextDay, updateInventory } = useGameStore();
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) return null; // Avoid hydration errors with Zustand
 
   const handleNextDay = async () => {
     // In a real app, you'd call the API route to calculate server-side effects
