@@ -12,10 +12,10 @@ export default function AdminPage() {
   return (
     <div className="mx-auto max-w-5xl">
       <div className="mb-8">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-indigo-600">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-indigo-600">
           CMS
         </p>
-        <h2 className="mt-2 text-3xl font-bold text-slate-950">
+        <h2 className="mt-2 text-3xl font-semibold text-slate-950">
           Admin overview
         </h2>
         <p className="mt-2 max-w-2xl text-slate-500">
@@ -39,7 +39,7 @@ export default function AdminPage() {
       </div>
 
       <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h3 className="text-xl font-bold text-slate-950">Quick actions</h3>
+        <h3 className="text-xl font-semibold text-slate-950">Quick actions</h3>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
             href="/admin/events"

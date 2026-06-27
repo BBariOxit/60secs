@@ -11,7 +11,7 @@ export default function AdminLayout({
       {/* Sidebar */}
       <aside className="w-64 bg-white border-r border-slate-200 flex flex-col shadow-sm">
         <div className="h-16 flex items-center px-6 border-b border-slate-200">
-          <h1 className="font-bold text-xl text-slate-800 tracking-tight">Admin Dashboard</h1>
+          <h1 className="text-xl font-semibold text-slate-800">Admin Dashboard</h1>
         </div>
         <nav className="flex-1 p-4 space-y-1">
           <Link
@@ -19,14 +19,14 @@ export default function AdminLayout({
             className="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
           >
             <LayoutDashboard size={20} />
-            <span className="font-medium">Overview</span>
+            <span className="font-normal">Overview</span>
           </Link>
           <Link
             href="/admin/events"
             className="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
           >
             <Calendar size={20} />
-            <span className="font-medium">Game Events</span>
+            <span className="font-normal">Game Events</span>
           </Link>
         </nav>
         <div className="p-4 border-t border-slate-200">

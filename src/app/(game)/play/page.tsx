@@ -22,11 +22,11 @@ export default function PlayPage() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 flex flex-col font-sans">
       <header className="bg-slate-900 p-4 shadow-md flex justify-between items-center border-b border-slate-800">
-        <h1 className="text-2xl font-bold tracking-wider text-emerald-400">60secs Survival</h1>
+        <h1 className="text-2xl font-semibold text-emerald-400">60secs Survival</h1>
         <div className="flex gap-6">
           <div className="bg-slate-800 px-4 py-2 rounded-lg border border-slate-700">
-            <span className="text-slate-400 text-sm uppercase tracking-wider block">Day</span>
-            <span className="text-xl font-bold text-white">{day}</span>
+            <span className="block text-sm uppercase tracking-[0.08em] text-slate-400">Day</span>
+            <span className="text-xl font-semibold text-white">{day}</span>
           </div>
         </div>
       </header>
@@ -48,7 +48,7 @@ export default function PlayPage() {
           
           {/* Inventory Panel */}
           <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 p-6">
-            <h3 className="text-lg font-semibold mb-4 text-emerald-400 uppercase tracking-wider">Inventory</h3>
+            <h3 className="mb-4 text-lg font-semibold uppercase tracking-[0.08em] text-emerald-400">Inventory</h3>
             <ul className="space-y-3">
               {Object.entries(inventory).length === 0 ? (
                 <li className="text-slate-500 italic">Inventory is empty.</li>
@@ -56,7 +56,7 @@ export default function PlayPage() {
                 Object.entries(inventory).map(([item, amount]) => (
                   <li key={item} className="flex justify-between items-center bg-slate-800 p-3 rounded-lg border border-slate-700">
                     <span className="capitalize text-slate-300">{item}</span>
-                    <span className="font-bold text-emerald-400">{amount}</span>
+                    <span className="font-semibold text-emerald-400">{amount}</span>
                   </li>
                 ))
               )}
@@ -81,7 +81,7 @@ export default function PlayPage() {
           <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 p-6 flex-1 flex flex-col justify-end">
              <button 
                onClick={handleNextDay}
-               className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-emerald-500/20 active:scale-[0.98]"
+               className="w-full rounded-xl bg-emerald-600 py-4 font-semibold text-white shadow-lg transition-all hover:bg-emerald-500 hover:shadow-emerald-500/20 active:scale-[0.98]"
              >
                End Day (Next Day)
              </button>

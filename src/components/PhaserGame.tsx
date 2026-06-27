@@ -9,6 +9,11 @@ export default function PhaserGame() {
   useEffect(() => {
     if (typeof window === "undefined" || !gameRef.current) return;
 
+    const appFont =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--font-be-vietnam")
+        .trim() || "Arial, Helvetica, sans-serif";
+
     const config: Phaser.Types.Core.GameConfig = {
       type: Phaser.AUTO,
       width: "100%",
@@ -25,13 +30,14 @@ export default function PhaserGame() {
           this.add.text(width / 2, height / 2, '60 Seconds Action Phase', {
             fontSize: '24px',
             color: '#34d399', // Tailwind emerald-400
-            fontFamily: 'sans-serif',
+            fontFamily: appFont,
+            fontStyle: "600",
           }).setOrigin(0.5);
           
           this.add.text(width / 2, height / 2 + 40, 'Collect supplies before time runs out!', {
             fontSize: '16px',
             color: '#94a3b8', // Tailwind slate-400
-            fontFamily: 'sans-serif',
+            fontFamily: appFont,
           }).setOrigin(0.5);
         },
         update: function () {
