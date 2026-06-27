@@ -8,7 +8,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-be-vietnam);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,10 +22,124 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-be-vietnam), Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
   background: #6ee7b7;
   color: #08110d;
+}
+
+@keyframes trashDropFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -28vh, 0);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fall-drift), 120vh, 0);
+  }
+}
+
+@keyframes trashSpinStill {
+  0% {
+    transform: rotate(var(--fall-start-rotation));
+  }
+
+  100% {
+    transform: rotate(calc(var(--fall-start-rotation) + var(--fall-rotation)));
+  }
+}
+
+@keyframes trashSpin {
+  0% {
+    transform: rotate(var(--fall-start-rotation));
+  }
+
+  50% {
+    transform: rotate(calc(var(--fall-start-rotation) + var(--fall-mid-rotation)));
+  }
+
+  100% {
+    transform: rotate(calc(var(--fall-start-rotation) + var(--fall-rotation)));
+  }
+}
+
+@keyframes trashWobble {
+  0% {
+    transform: rotate(var(--fall-start-rotation));
+  }
+
+  32% {
+    transform: rotate(calc(var(--fall-start-rotation) + var(--fall-mid-rotation)));
+  }
+
+  64% {
+    transform: rotate(calc(var(--fall-start-rotation) - var(--fall-mid-rotation)));
+  }
+
+  100% {
+    transform: rotate(calc(var(--fall-start-rotation) + var(--fall-rotation)));
+  }
+}
+
+.trash-drop,
+.trash-spin {
+  animation-duration: var(--fall-duration);
+  animation-delay: var(--fall-delay);
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+  will-change: transform;
+}
+
+.trash-drop {
+  animation-name: trashDropFall;
+  animation-timing-function: linear;
+  will-change: opacity, transform;
+}
+
+.trash-spin {
+  animation-timing-function: ease-in-out;
+  transform-origin: center;
+}
+
+.trash-spin-still,
+.trash-spin-upside-down {
+  animation-name: trashSpinStill;
+}
+
+.trash-spin-lazy-spin,
+.trash-spin-hard-spin {
+  animation-name: trashSpin;
+}
+
+.trash-spin-wobble {
+  animation-name: trashWobble;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trash-drop,
+  .trash-spin {
+    animation: none;
+  }
+
+  .trash-drop {
+    opacity: 0.35;
+    transform: translateY(18vh);
+  }
+
+  .trash-spin {
+    transform: rotate(12deg);
+  }
 }

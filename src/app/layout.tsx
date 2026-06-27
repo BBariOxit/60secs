@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Nunito_Sans } from "next/font/google";
+import { Be_Vietnam_Pro, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const roundedSans = Nunito_Sans({
-  variable: "--font-geist-sans",
+const vietnameseSans = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam",
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin", "vietnamese"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,7 +28,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${roundedSans.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${vietnameseSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

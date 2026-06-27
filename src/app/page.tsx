@@ -2,23 +2,24 @@ import {
   Award,
   BookOpen,
   Clock3,
+  CirclePlay,
   Crown,
   DoorOpen,
   KeyRound,
   Mail,
   Settings,
   Siren,
-  Sparkles,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { auth, signIn, signOut } from "@/auth";
+import TrashRainStage from "@/components/TrashRainStage";
 
 const menuItems = [
   {
     label: "Chơi mới",
     href: "/play",
-    icon: Sparkles,
+    icon: CirclePlay,
     tone: "primary",
   },
   {
@@ -72,7 +73,7 @@ export default async function Home() {
             <span className="grid size-11 place-items-center rounded-sm border-2 border-[#0e0d0b] bg-[#b88921] text-[#17130a] shadow-[4px_4px_0_#0e0d0b]">
               <Siren size={24} />
             </span>
-            <span className="text-xl font-extrabold text-[#f4efe4]">
+            <span className="text-xl font-bold text-[#f4efe4]">
               60secs
             </span>
           </Link>
@@ -92,14 +93,14 @@ export default async function Home() {
             />
             <a
               href="mailto:dev@60secs.local"
-              className="hidden items-center gap-2 rounded-sm px-3 py-2 font-bold hover:bg-[#2a2824] md:inline-flex"
+              className="hidden items-center gap-2 rounded-sm px-3 py-2 font-medium hover:bg-[#2a2824] md:inline-flex"
             >
               <Mail size={16} />
               Liên hệ
             </a>
             {isAdmin ? (
               <Link
-                className="hidden items-center gap-2 rounded-sm px-3 py-2 font-bold hover:bg-[#2a2824] sm:inline-flex"
+                className="hidden items-center gap-2 rounded-sm px-3 py-2 font-medium hover:bg-[#2a2824] sm:inline-flex"
                 href="/admin"
               >
                 <Crown size={16} />
@@ -120,7 +121,7 @@ export default async function Home() {
               <div className="relative h-60 overflow-hidden rounded-sm border-2 border-[#17130f] bg-[#181612] shadow-[inset_0_0_26px_rgba(0,0,0,0.65),6px_6px_0_#15120f]">
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(0deg,rgba(0,0,0,0.25)_1px,transparent_1px)] bg-[size:34px_34px] opacity-70" />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_58%,rgba(184,137,33,0.18),transparent_38%),radial-gradient(circle_at_22%_24%,rgba(127,29,29,0.18),transparent_34%)]" />
-                <div className="absolute left-4 top-4 z-20 flex items-center gap-2 font-mono text-xs font-black uppercase tracking-[0.22em] text-[#b88921]">
+                <div className="absolute left-4 top-4 z-20 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#b88921]">
                   <Clock3 size={15} />
                   Còn
                 </div>
@@ -132,7 +133,7 @@ export default async function Home() {
                 </div>
                 <div className="absolute bottom-3 left-4 z-20 h-2 w-24 -rotate-[2deg] rounded-sm bg-[#0f0d0b] shadow-[0_10px_12px_rgba(0,0,0,0.85)]" />
                 <Image
-                  src="/images/dad%20scare.png"
+                  src="/assets/characters/dad_scare.png"
                   alt="Dad panic"
                   width={500}
                   height={500}
@@ -163,7 +164,7 @@ export default async function Home() {
             </div>
           </aside>
 
-          <div className="hidden min-h-[520px] lg:block" />
+          <TrashRainStage />
         </div>
       </section>
     </main>
@@ -179,7 +180,7 @@ function MenuButton({
   label: string;
   detail?: string;
   href: string;
-  icon: typeof Sparkles;
+  icon: typeof CirclePlay;
   tone?: string;
 }) {
   const isPrimary = tone === "primary";
@@ -195,7 +196,7 @@ function MenuButton({
           : "border-[#5d5548] bg-[#1b1a18] text-[#e5e1d8] hover:border-[#b88921]",
       ].join(" ")}
     >
-      <span className="min-w-0 text-lg font-extrabold leading-tight">
+      <span className="min-w-0 text-lg font-semibold leading-tight">
         {label}
       </span>
       <Icon className="shrink-0 group-hover:rotate-6" size={23} />
@@ -216,12 +217,12 @@ function NavPopover({
 }) {
   return (
     <details className="group relative hidden sm:block">
-      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-3 py-2 font-bold hover:bg-[#2a2824]">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-3 py-2 font-medium hover:bg-[#2a2824]">
         <Icon size={16} />
         {label}
       </summary>
       <div className="absolute right-0 z-30 mt-2 w-72 rounded-sm border-2 border-[#51493d] bg-[#201d19] p-4 shadow-[8px_8px_0_#0d0c0b]">
-        <h2 className="text-lg font-extrabold text-[#b88921]">
+        <h2 className="text-lg font-semibold text-[#b88921]">
           {title}
         </h2>
         <p className="mt-3 text-sm leading-6 text-[#c0b5a2]">{text}</p>
@@ -240,7 +241,7 @@ function AuthMenu({
   if (sessionName) {
     return (
       <details className="group relative">
-        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-3 py-2 font-bold hover:bg-[#2a2824]">
+        <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-3 py-2 font-medium hover:bg-[#2a2824]">
           {isAdmin ? <Crown size={16} /> : <KeyRound size={16} />}
           <span className="hidden sm:inline">{sessionName}</span>
         </summary>
@@ -249,7 +250,7 @@ function AuthMenu({
             {isAdmin ? "Đang dùng quyền admin." : "Đang đăng nhập."}
           </p>
           <form action={signOutFromHome}>
-            <button className="h-10 w-full rounded-sm border-2 border-[#5d5548] font-bold text-[#e5e1d8] hover:border-[#b88921]">
+            <button className="h-10 w-full rounded-sm border-2 border-[#5d5548] font-medium text-[#e5e1d8] hover:border-[#b88921]">
               Đăng xuất
             </button>
           </form>
@@ -260,7 +261,7 @@ function AuthMenu({
 
   return (
     <details className="group relative">
-      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-3 py-2 font-bold hover:bg-[#2a2824]">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-3 py-2 font-medium hover:bg-[#2a2824]">
         <KeyRound size={16} />
         Đăng nhập
       </summary>
@@ -279,7 +280,7 @@ function AuthMenu({
           placeholder="Mật khẩu"
           className="h-10 rounded-sm border-2 border-[#51493d] bg-[#11100f] px-3 text-sm text-[#f4efe4] outline-none focus:border-[#b88921]"
         />
-        <button className="h-10 rounded-sm border-2 border-[#0f0d08] bg-[#b88921] font-extrabold text-[#17130a]">
+        <button className="h-10 rounded-sm border-2 border-[#0f0d08] bg-[#b88921] font-semibold text-[#17130a]">
           Đăng nhập
         </button>
         <p className="text-xs text-[#9c927f]">Demo admin: admin / admin</p>
